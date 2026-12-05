@@ -1,0 +1,77 @@
+
+.order-success {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 40px 30px;
+  text-align: center;
+  color: #0b1a2e;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5f3e8;
+  color: #238b45;
+  border-radius: 50%;
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.order-success h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.order-success > p {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.success-order-details {
+  background: #f5f1eb;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.success-order-details h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.success-order-details p {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.success-shopping-btn {
+  display: inline-block;
+  padding: 15px 25px;
+  background: #0b1a2e;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.success-shopping-btn:hover {
+  background: #b77b46;
+}
+
+@media (max-width: 600px) {
+  .order-success {
+    margin: 30px auto;
+    padding: 25px 15px;
+  }
+
+  .order-success h1 {
+    font-size: 24px;
+  }
+}

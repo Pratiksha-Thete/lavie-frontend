@@ -1,0 +1,135 @@
+
+.checkout-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+  color: #0b1a2e;
+}
+
+.checkout-container h1 {
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.checkout-form,
+.checkout-summary {
+  background: #f5f1eb;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.checkout-form h2,
+.checkout-summary h2 {
+  margin-bottom: 25px;
+}
+
+.checkout-form label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 600;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.checkout-form input[readonly] {
+  background: #eee;
+  color: #555;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+}
+
+.checkout-form h3 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+.checkout-summary {
+  position: sticky;
+  top: 20px;
+}
+
+.checkout-item,
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.checkout-total {
+  font-size: 19px;
+  margin-top: 20px;
+}
+
+.checkout-summary hr {
+  border: none;
+  border-top: 1px solid #ccc;
+}
+
+.checkout-summary button,
+.checkout-container > button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #0b1a2e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.checkout-summary button:hover,
+.checkout-container > button:hover {
+  background: #b77b46;
+}
+
+.checkout-summary button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkout-error {
+  color: #c62828;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-container {
+    margin: 25px auto;
+  }
+
+  .checkout-form,
+  .checkout-summary {
+    padding: 20px;
+  }
+
+  .checkout-summary {
+    position: static;
+  }
+}

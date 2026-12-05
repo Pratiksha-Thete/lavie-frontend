@@ -1,0 +1,288 @@
+
+/* ================= MAIN FOOTER ================= */
+
+.footer {
+  background: #f5f1eb;
+  color: #222;
+  padding: 45px 7% 0;
+  font-family: Arial, sans-serif;
+}
+
+
+/* ================= NEWSLETTER ================= */
+
+.newsletter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #d5d0c8;
+}
+
+.newsletter-text h2 {
+  color: #0b1a2e;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.newsletter-text p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.newsletter-form {
+  width: 48%;
+}
+
+.subscribe-row {
+  display: flex;
+  gap: 12px;
+}
+
+.email-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  background: #fff;
+  border: 1px solid #aaa;
+  padding: 0 12px;
+}
+
+.email-box input {
+  width: 100%;
+  padding: 13px 5px;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  background: transparent;
+}
+
+.email-box svg {
+  width: 19px;
+  color: #777;
+}
+
+.subscribe-row button {
+  background: #0b1a2e;
+  color: #fff;
+  border: none;
+  padding: 0 25px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.subscribe-row button:hover {
+  background: #b77b46;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.terms input {
+  accent-color: #0b1a2e;
+  flex-shrink: 0;
+}
+
+.terms a {
+  color: #222;
+  text-decoration: underline;
+}
+
+
+/* ================= FOOTER CONTENT ================= */
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1.5fr;
+  gap: 35px;
+  padding: 45px 0;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-column h3 {
+  color: #0b1a2e;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.footer-column a {
+  color: #555;
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #b77b46;
+  padding-left: 4px;
+}
+
+.footer-column p {
+  color: #555;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 5px;
+}
+
+.footer-column p strong {
+  color: #0b1a2e;
+}
+
+.address-column {
+  gap: 15px;
+}
+
+.address-column p a {
+  display: inline-block;
+  margin-top: 4px;
+  color: #555;
+}
+
+
+/* ================= SOCIAL MEDIA ================= */
+
+.social-section {
+  text-align: center;
+  padding: 28px 0;
+  border-top: 1px solid #d5d0c8;
+}
+
+.social-section h2 {
+  color: #0b1a2e;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.social-icons a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  color: #0b1a2e;
+  border: 1px solid #c8b9a8;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icons svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-icons a:hover {
+  background: #0b1a2e;
+  color: #fff;
+  border-color: #0b1a2e;
+  transform: translateY(-3px);
+}
+
+
+/* ================= COPYRIGHT ================= */
+
+.copyright {
+  text-align: center;
+  padding: 18px 0;
+  border-top: 1px solid #d5d0c8;
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1000px) {
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px 25px;
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .newsletter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .newsletter-form {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .footer {
+    padding: 30px 5% 0;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 35px 0;
+  }
+
+  .subscribe-row {
+    flex-direction: column;
+  }
+
+  .email-box {
+    min-height: 45px;
+  }
+
+  .subscribe-row button {
+    padding: 14px;
+  }
+
+  .terms {
+    align-items: flex-start;
+  }
+
+  .social-icons {
+    gap: 13px;
+  }
+
+  .social-icons a {
+    width: 36px;
+    height: 36px;
+  }
+
+  .copyright {
+    font-size: 11px;
+  }
+
+}
