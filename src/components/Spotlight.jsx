@@ -17,11 +17,11 @@ function Spotlight() {
           ? response.data
           : response.data.products || [];
 
-        const featuredProducts = data
-          .filter((product) => product.isFeatured === true)
+        const spotlightProducts = data
+          .filter((product) => product.isSpotlight === true)
           .slice(0, 4);
 
-        setProducts(featuredProducts);
+        setProducts(spotlightProducts);
       } catch (error) {
         console.log("Error fetching spotlight products:", error);
       } finally {
@@ -40,10 +40,12 @@ function Spotlight() {
       </div>
 
       {loading ? (
-        <p className="spotlight-message">Loading products...</p>
+        <p className="spotlight-message">
+          Loading products...
+        </p>
       ) : products.length === 0 ? (
         <p className="spotlight-message">
-          No featured products available.
+          No spotlight products available.
         </p>
       ) : (
         <div className="spotlight-grid">
@@ -53,7 +55,10 @@ function Spotlight() {
                 to={`/product/${product._id}`}
                 className="spotlight-image"
               >
-                <img src={product.image} alt={product.name} />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                />
               </Link>
 
               <div className="spotlight-info">
