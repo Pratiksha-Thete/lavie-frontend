@@ -1,0 +1,177 @@
+
+/* MAIN SECTION */
+.picture-swap-section {
+  padding: 55px 3%;
+  background: #fff;
+}
+
+/* HEADING */
+.picture-swap-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.picture-swap-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #0b1a2e;
+  letter-spacing: 1px;
+}
+
+/* IMAGE COMPARISON CONTAINER */
+.comparison-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: #f3f0e8;
+  user-select: none;
+}
+
+/* IMAGES */
+.comparison-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.comparison-overlay {
+  z-index: 1;
+}
+
+/* PRODUCT INFORMATION LAYERS */
+.comparison-product {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* PRODUCT INFORMATION */
+.comparison-product-info {
+  position: absolute;
+  bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #333;
+  font-family: Arial, sans-serif;
+}
+
+/* BEIGE PRODUCT - LEFT SIDE */
+.comparison-beige .comparison-product-info {
+  left: 3%;
+  align-items: flex-start;
+}
+
+/* MAROON PRODUCT - RIGHT SIDE */
+.comparison-maroon .comparison-product-info {
+  right: 3%;
+  align-items: flex-end;
+}
+
+/* PRODUCT NAMES */
+.comparison-product-info span {
+  font-size: 20px;
+  color: #333;
+}
+
+/* VIEW PRODUCT LINK */
+.comparison-product-info a {
+  display: inline-block;
+  position: relative;
+  z-index: 10;
+  color: #0b1a2e;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  padding: 5px 0;
+}
+
+.comparison-product-info a:hover {
+  color: #b77b46;
+}
+
+/* DRAGGABLE DIVIDER */
+.comparison-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ROUND SLIDER HANDLE */
+.comparison-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  letter-spacing: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* SLIDER INPUT */
+.comparison-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 3;
+  touch-action: pan-y;
+}
+
+/* TABLET AND MOBILE */
+@media (max-width: 768px) {
+  .picture-swap-section {
+    padding: 35px 3%;
+  }
+
+  .picture-swap-heading h2 {
+    font-size: 23px;
+  }
+
+  .comparison-container {
+    aspect-ratio: 1 / 1;
+  }
+
+  .comparison-handle {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .comparison-product-info {
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .comparison-product-info span {
+    font-size: 15px;
+  }
+
+  .comparison-product-info a {
+    font-size: 12px;
+  }
+}
