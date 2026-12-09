@@ -110,3 +110,9 @@
     padding: 30px 22px;
   }
 }
+.auth-success {
+  color: #188038;
+  font-size: 13px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}

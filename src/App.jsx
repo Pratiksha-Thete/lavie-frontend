@@ -8,6 +8,7 @@ import AllBestSellers from "./pages/AllBestSellers";
 import NewArrivalsPage from "./pages/NewArrivals";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ResetPassword from "./pages/ResetPassword";
 import Account from "./pages/Account";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
@@ -36,6 +37,7 @@ function App() {
           {/* Pages without Navbar and Footer */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
           <Route path="/order-success" element={<OrderSuccess />} />
         </Routes>
       </BrowserRouter>

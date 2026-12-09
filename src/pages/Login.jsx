@@ -13,7 +13,9 @@ function Login() {
   });
 
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [forgotMode, setForgotMode] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -22,9 +24,13 @@ function Login() {
     });
   };
 
+  // ================= LOGIN =================
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
+    setSuccess("");
     setLoading(true);
 
     try {
@@ -39,14 +45,15 @@ function Login() {
       );
 
       localStorage.setItem(
-  "customerUser",
-  JSON.stringify(response.data.user)
-);
+        "customerUser",
+        JSON.stringify(response.data.user)
+      );
 
-// Notify Navbar about successful login
-window.dispatchEvent(new Event("customerAuthChanged"));
+      // Notify Navbar about successful login
+      window.dispatchEvent(new Event("customerAuthChanged"));
 
-navigate("/");
+      navigate("/");
+
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -57,6 +64,43 @@ navigate("/");
     }
   };
 
+  // ================= FORGOT PASSWORD =================
+
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+
+    setError("");
+    setSuccess("");
+    setLoading(true);
+
+    try {
+      const response = await API.post(
+        "/users/forgot-password",
+        {
+          email: formData.email
+        }
+      );
+
+      setSuccess(response.data.message);
+
+    } catch (error) {
+      setError(
+        error.response?.data?.message ||
+        "Unable to process your request. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // ================= RETURN TO LOGIN =================
+
+  const showLogin = () => {
+    setForgotMode(false);
+    setError("");
+    setSuccess("");
+  };
+
   return (
     <div className="auth-container">
       <div className="auth-card">
@@ -65,43 +109,111 @@ navigate("/");
           LAVIE
         </Link>
 
-        <h2>Welcome Back</h2>
-        <p className="auth-subtitle">
-          Login to your Lavie account.
-        </p>
+        {forgotMode ? (
+          <>
+            <h2>Forgot Password?</h2>
 
-        <form onSubmit={handleSubmit}>
+            <p className="auth-subtitle">
+              Enter your registered email address.
+              We'll send you a password reset link.
+            </p>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
+            <form onSubmit={handleForgotPassword}>
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
+              <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
 
-          {error && <p className="auth-error">{error}</p>}
+              {error && (
+                <p className="auth-error">{error}</p>
+              )}
 
-          <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "LOGIN"}
-          </button>
+              {success && (
+                <p className="auth-success">{success}</p>
+              )}
 
-        </form>
+              <button type="submit" disabled={loading}>
+                {loading ? "SENDING..." : "SEND RESET LINK"}
+              </button>
 
-        <p className="auth-switch">
-          Don't have an account?{" "}
-          <Link to="/register">Create Account</Link>
-        </p>
+            </form>
+
+            <p className="auth-switch">
+              Remember your password?{" "}
+              <span
+                onClick={showLogin}
+                style={{ cursor: "pointer", color: "#b77b46" }}
+              >
+                Back to Login
+              </span>
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Welcome Back</h2>
+
+            <p className="auth-subtitle">
+              Login to your Lavie account.
+            </p>
+
+            <form onSubmit={handleSubmit}>
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+
+              <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+
+              <div style={{ textAlign: "right", marginBottom: "15px" }}>
+                <span
+                  onClick={() => {
+                    setForgotMode(true);
+                    setError("");
+                    setSuccess("");
+                  }}
+                  style={{
+                    cursor: "pointer",
+                    color: "#b77b46",
+                    fontSize: "13px"
+                  }}
+                >
+                  Forgot Password?
+                </span>
+              </div>
+
+              {error && (
+                <p className="auth-error">{error}</p>
+              )}
+
+              <button type="submit" disabled={loading}>
+                {loading ? "Logging in..." : "LOGIN"}
+              </button>
+
+            </form>
+
+            <p className="auth-switch">
+              Don't have an account?{" "}
+              <Link to="/register">Create Account</Link>
+            </p>
+          </>
+        )}
 
       </div>
     </div>
