@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5050/api"
+  baseURL: "https://lavie-backend.vercel.app/api"
 });
 
 // Automatically attach customer JWT token
