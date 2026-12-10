@@ -15,14 +15,24 @@ import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
 import Wishlist from "./pages/Wishlist";
 import Layout from "./components/Layout";
+import CategoryPage from "./pages/CategoryPage";
 import { CartProvider } from "./context/CartContext";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+      <ScrollToTop />
         <Routes>
           <Route element={<Layout />}>
+            <Route path="/handbags" element={<CategoryPage category="Handbags" />} />
+            <Route path="/wallets" element={<CategoryPage category="Wallets" />} />
+
+            <Route path="/sling-bags" element={<CategoryPage category="Sling Bags" />} />
+            <Route path="/tote-large-bags" element={<CategoryPage category="Tote & Large Bags" />} />
+            <Route path="/clutch-wallets" element={<CategoryPage category="Clutch & Wallets" />} />
+            <Route path="/satchel-bags" element={<CategoryPage category="Satchel Bags" />} />
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetails />} />

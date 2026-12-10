@@ -8,10 +8,26 @@ import clutchBag from "../assets/10084.jpg";
 import satchelBag from "../assets/10085.jpg";
 
 const categories = [
-  { name: "Sling Bags", image: slingBag },
-  { name: "Tote & Large Bags", image: toteBag },
-  { name: "Clutch & Wallets", image: clutchBag },
-  { name: "Satchel Bags", image: satchelBag }
+  {
+    name: "Sling Bags",
+    image: slingBag,
+    path: "/sling-bags"
+  },
+  {
+    name: "Tote & Large Bags",
+    image: toteBag,
+    path: "/tote-large-bags"
+  },
+  {
+    name: "Clutch & Wallets",
+    image: clutchBag,
+    path: "/clutch-wallets"
+  },
+  {
+    name: "Satchel Bags",
+    image: satchelBag,
+    path: "/satchel-bags"
+  }
 ];
 
 function ShopByCategory() {
@@ -24,11 +40,11 @@ function ShopByCategory() {
       </div>
 
       <div className="category-grid">
-        {categories.map((category, index) => (
+        {categories.map((category) => (
           <Link
-            to="/products"
+            to={category.path}
             className="category-card"
-            key={index}
+            key={category.name}
           >
             <div className="category-image">
               <img src={category.image} alt={category.name} />

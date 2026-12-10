@@ -11,11 +11,14 @@ import {
   X,
   Trash2,
   Plus,
-  Minus
+  Minus,
+  Menu
 } from "lucide-react";
 
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import API from "../services/api";
+import lavielogo from "../assets/lavielogo.png";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -23,7 +26,6 @@ function Navbar() {
   const {
     cartCount,
     cartItems,
-    cartTotal,
     removeFromCart,
     updateQuantity,
     wishlistCount,
@@ -33,9 +35,18 @@ function Navbar() {
   } = useCart();
 
   const [customer, setCustomer] = useState(null);
+
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // SEARCH STATES
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchProducts, setSearchProducts] = useState([]);
+  const [searchLoading, setSearchLoading] = useState(false);
+
+  // UPDATE CUSTOMER
   useEffect(() => {
     const updateCustomer = () => {
       const user = localStorage.getItem("customerUser");
@@ -51,29 +62,87 @@ function Navbar() {
     };
   }, []);
 
+  // LOGOUT
   const handleLogout = () => {
     localStorage.removeItem("customerToken");
     localStorage.removeItem("customerUser");
 
     setCustomer(null);
+    setMobileMenuOpen(false);
+
     navigate("/");
   };
 
+  // REMOVE WISHLIST PRODUCT
   const handleRemoveWishlist = (product) => {
     toggleWishlist(product);
   };
-const totalAmount = cartItems.reduce(
-  (total, product) => total + product.price * product.quantity,
-  0
-);
 
-const savedAmount = cartItems.reduce(
-  (total, product) =>
-    total +
-    Math.max(0, (product.originalPrice || product.price) - product.price) *
-      product.quantity,
-  0
-);
+  // CLOSE MOBILE MENU
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+  };
+
+  // CART TOTAL
+  const totalAmount = cartItems.reduce(
+    (total, product) =>
+      total + product.price * product.quantity,
+    0
+  );
+
+  // SAVED AMOUNT
+  const savedAmount = cartItems.reduce(
+    (total, product) =>
+      total +
+      Math.max(
+        0,
+        (product.originalPrice || product.price) - product.price
+      ) *
+        product.quantity,
+    0
+  );
+
+  // OPEN SEARCH AND FETCH PRODUCTS
+  const handleSearchOpen = async () => {
+    setSearchOpen(true);
+
+    if (searchProducts.length > 0) return;
+
+    try {
+      setSearchLoading(true);
+
+      const response = await API.get("/products");
+
+      const allProducts = Array.isArray(response.data)
+        ? response.data
+        : response.data.products || [];
+
+      setSearchProducts(allProducts);
+    } catch (error) {
+      console.error("Error loading search products:", error);
+    } finally {
+      setSearchLoading(false);
+    }
+  };
+
+  // FILTER SEARCH RESULTS
+  const filteredSearchProducts = searchProducts.filter((product) => {
+    const query = searchQuery.toLowerCase().trim();
+
+    if (!query) return false;
+
+    return (
+      product.name?.toLowerCase().includes(query) ||
+      product.category?.toLowerCase().includes(query)
+    );
+  });
+
+  // CLOSE SEARCH
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery("");
+  };
+
   return (
     <>
       {/* ANNOUNCEMENT */}
@@ -85,18 +154,44 @@ const savedAmount = cartItems.reduce(
       <header className="navbar">
         <div className="navbar-top">
 
-          <div className="nav-icons">
-            <button aria-label="Search">
-              <Search />
-            </button>
-          </div>
+          {/* MOBILE MENU BUTTON */}
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open navigation menu"
+          >
+            <Menu />
+          </button>
 
+          {/* LOGO */}
           <Link to="/" className="logo">
-            LAVIE
+            <img src={lavielogo} alt="Lavie" />
           </Link>
 
-          <div className="nav-icons">
+          {/* DESKTOP NAVIGATION */}
+          <nav className="nav-links">
+            <Link to="/">HOME</Link>
+            <Link to="/new-arrivals">NEW ARRIVALS</Link>
+            <Link to="/best-sellers">BEST SELLERS</Link>
+            <Link to="/handbags">HANDBAGS</Link>
+            <Link to="/wallets">WALLETS</Link>
+            <Link to="/products">SALE</Link>
+          </nav>
 
+          {/* RIGHT SIDE ICONS */}
+          <div className="nav-icons nav-right-icons">
+
+            {/* SEARCH */}
+            <button
+              className="desktop-search-btn"
+              aria-label="Search products"
+              type="button"
+              onClick={handleSearchOpen}
+            >
+              <Search />
+            </button>
+
+            {/* ACCOUNT */}
             {customer ? (
               <>
                 <Link to="/account" aria-label="My Account">
@@ -117,7 +212,7 @@ const savedAmount = cartItems.reduce(
               </Link>
             )}
 
-            {/* WISHLIST ICON */}
+            {/* WISHLIST */}
             <button
               className="nav-badge-link"
               aria-label="Wishlist"
@@ -132,7 +227,7 @@ const savedAmount = cartItems.reduce(
               )}
             </button>
 
-            {/* SHOPPING BAG ICON */}
+            {/* CART */}
             <button
               className="nav-badge-link"
               aria-label="Shopping Bag"
@@ -149,19 +244,183 @@ const savedAmount = cartItems.reduce(
 
           </div>
         </div>
-
-        {/* NAVIGATION LINKS */}
-        <nav className="nav-links">
-          <Link to="/">HOME</Link>
-          <Link to="/new-arrivals">NEW ARRIVALS</Link>
-          <Link to="/products">HANDBAGS</Link>
-          <Link to="/products">WALLETS</Link>
-          <Link to="/products">SALE</Link>
-        </nav>
       </header>
 
-      {/* ================= WISHLIST POPUP ================= */}
+      {/* SEARCH OVERLAY */}
+      {searchOpen && (
+        <div
+          className="search-overlay"
+          onClick={closeSearch}
+        >
+          <div
+            className="search-panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="search-panel-header">
+              <h2>SEARCH PRODUCTS</h2>
 
+              <button
+                type="button"
+                onClick={closeSearch}
+                aria-label="Close search"
+              >
+                <X size={23} />
+              </button>
+            </div>
+
+            {/* SEARCH INPUT */}
+            <div className="search-input-wrapper">
+              <Search size={20} />
+
+              <input
+                type="text"
+                placeholder="Search handbags, wallets, sling bags..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
+              />
+
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                >
+                  <X size={17} />
+                </button>
+              )}
+            </div>
+
+            {/* SEARCH RESULTS */}
+            <div className="search-results">
+
+              {searchLoading ? (
+                <p className="search-message">
+                  Loading products...
+                </p>
+              ) : searchQuery.trim() === "" ? (
+                <p className="search-message">
+                  Search for your favourite bags and accessories.
+                </p>
+              ) : filteredSearchProducts.length > 0 ? (
+                filteredSearchProducts.slice(0, 8).map((product) => (
+                  <Link
+                    to={`/product/${product._id}`}
+                    className="search-result-item"
+                    key={product._id}
+                    onClick={closeSearch}
+                  >
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                    />
+
+                    <div>
+                      <h3>{product.name}</h3>
+                      <p>{product.category}</p>
+                      <strong>₹{product.price}</strong>
+                    </div>
+                  </Link>
+                ))
+              ) : (
+                <p className="search-message">
+                  No products found. Try another search.
+                </p>
+              )}
+
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MOBILE SIDEBAR */}
+      {mobileMenuOpen && (
+        <div
+          className="mobile-menu-overlay"
+          onClick={closeMobileMenu}
+        >
+          <aside
+            className="mobile-menu-sidebar"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mobile-menu-header">
+              <Link to="/" onClick={closeMobileMenu}>
+                <img src={lavielogo} alt="Lavie" />
+              </Link>
+
+              <button
+                onClick={closeMobileMenu}
+                aria-label="Close menu"
+              >
+                <X size={23} />
+              </button>
+            </div>
+
+            <nav className="mobile-menu-links">
+              <Link to="/" onClick={closeMobileMenu}>
+                HOME
+              </Link>
+
+              <Link
+                to="/new-arrivals"
+                onClick={closeMobileMenu}
+              >
+                NEW ARRIVALS
+              </Link>
+
+              <Link
+                to="/handbags"
+                onClick={closeMobileMenu}
+              >
+                HANDBAGS
+              </Link>
+
+              <Link
+                to="/wallets"
+                onClick={closeMobileMenu}
+              >
+                WALLETS
+              </Link>
+
+              <Link
+                to="/products"
+                onClick={closeMobileMenu}
+              >
+                SALE
+              </Link>
+            </nav>
+
+            <div className="mobile-menu-account">
+              {customer ? (
+                <>
+                  <Link
+                    to="/account"
+                    onClick={closeMobileMenu}
+                  >
+                    <UserRound size={18} />
+                    MY ACCOUNT
+                  </Link>
+
+                  <button onClick={handleLogout}>
+                    <LogOut size={18} />
+                    LOGOUT
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={closeMobileMenu}
+                >
+                  <UserRound size={18} />
+                  LOGIN / REGISTER
+                </Link>
+              )}
+            </div>
+          </aside>
+        </div>
+      )}
+
+      {/* WISHLIST POPUP */}
       {wishlistOpen && (
         <div
           className="wishlist-overlay"
@@ -171,7 +430,6 @@ const savedAmount = cartItems.reduce(
             className="wishlist-drawer"
             onClick={(e) => e.stopPropagation()}
           >
-
             <div className="wishlist-header">
               <h2>MY WISHLIST ({wishlistCount})</h2>
 
@@ -187,13 +445,11 @@ const savedAmount = cartItems.reduce(
             {wishlistItems && wishlistItems.length > 0 ? (
               <>
                 <div className="wishlist-items">
-
                   {wishlistItems.map((product) => (
                     <div
                       className="wishlist-item"
                       key={product._id}
                     >
-
                       <Link
                         to={`/product/${product._id}`}
                         onClick={() => setWishlistOpen(false)}
@@ -205,7 +461,6 @@ const savedAmount = cartItems.reduce(
                       </Link>
 
                       <div className="wishlist-item-info">
-
                         <Link
                           to={`/product/${product._id}`}
                           className="wishlist-product-name"
@@ -227,16 +482,16 @@ const savedAmount = cartItems.reduce(
                         <button
                           type="button"
                           className="wishlist-remove"
-                          onClick={() => handleRemoveWishlist(product)}
+                          onClick={() =>
+                            handleRemoveWishlist(product)
+                          }
                         >
                           <Trash2 size={14} />
                           <span>Remove</span>
                         </button>
-
                       </div>
                     </div>
                   ))}
-
                 </div>
 
                 <button
@@ -248,7 +503,6 @@ const savedAmount = cartItems.reduce(
               </>
             ) : (
               <div className="wishlist-empty">
-
                 <Heart size={40} strokeWidth={1.2} />
 
                 <h3>Your wishlist is empty</h3>
@@ -263,16 +517,13 @@ const savedAmount = cartItems.reduce(
                 >
                   EXPLORE PRODUCTS
                 </button>
-
               </div>
             )}
-
           </div>
         </div>
       )}
 
-      {/* ================= RIGHT SIDE CART DRAWER ================= */}
-
+      {/* CART DRAWER */}
       {cartOpen && (
         <div
           className="cart-overlay"
@@ -282,10 +533,7 @@ const savedAmount = cartItems.reduce(
             className="cart-drawer"
             onClick={(e) => e.stopPropagation()}
           >
-
-            {/* CART HEADER */}
             <div className="cart-header">
-
               <h2>MY CART ({cartCount})</h2>
 
               <button
@@ -295,22 +543,16 @@ const savedAmount = cartItems.reduce(
               >
                 <X size={22} />
               </button>
-
             </div>
 
-            {/* CART PRODUCTS */}
             {cartItems && cartItems.length > 0 ? (
               <>
-
                 <div className="cart-items">
-
                   {cartItems.map((product) => (
                     <div
                       className="cart-item"
                       key={product._id}
                     >
-
-                      {/* PRODUCT IMAGE */}
                       <Link
                         to={`/product/${product._id}`}
                         onClick={() => setCartOpen(false)}
@@ -321,9 +563,7 @@ const savedAmount = cartItems.reduce(
                         />
                       </Link>
 
-                      {/* PRODUCT DETAILS */}
                       <div className="cart-item-info">
-
                         <Link
                           to={`/product/${product._id}`}
                           className="cart-product-name"
@@ -336,9 +576,7 @@ const savedAmount = cartItems.reduce(
                           ₹{product.price}
                         </p>
 
-                        {/* QUANTITY */}
                         <div className="cart-quantity">
-
                           <button
                             type="button"
                             onClick={() =>
@@ -370,7 +608,6 @@ const savedAmount = cartItems.reduce(
                           >
                             <Plus size={13} />
                           </button>
-
                         </div>
 
                         <button
@@ -383,58 +620,41 @@ const savedAmount = cartItems.reduce(
                           <Trash2 size={14} />
                           Remove
                         </button>
-
                       </div>
-
                     </div>
                   ))}
-
                 </div>
 
-                
-{/* CART FOOTER */}
-<div className="cart-footer">
+                <div className="cart-footer">
+                  <div className="cart-total">
+                    <span>TOTAL</span>
+                    <strong>₹{totalAmount}</strong>
+                  </div>
 
-  <div className="cart-total">
-  <span>TOTAL</span>
-  <strong>₹{totalAmount}</strong>
-</div>
+                  <p className="cart-shipping-note">
+                    Shipping and taxes calculated at checkout.
+                  </p>
 
-  
+                  <button
+                    className="cart-checkout-btn"
+                    onClick={() => {
+                      setCartOpen(false);
+                      navigate("/checkout");
+                    }}
+                  >
+                    PLACE ORDER
+                  </button>
 
-  <p className="cart-shipping-note">
-    Shipping and taxes calculated at checkout.
-  </p>
-
-  <button
-    className="cart-checkout-btn"
-    onClick={() => {
-      setCartOpen(false);
-      navigate("/checkout");
-    }}
-  >
-    PLACE ORDER
-  </button>
-
-  {savedAmount > 0 && (
-    <div className="cart-savings">
-      🎉 You saved ₹{savedAmount} on this purchase!
-    </div>
-  )}
-
-</div>
-
-
+                  {savedAmount > 0 && (
+                    <div className="cart-savings">
+                      🎉 You saved ₹{savedAmount} on this purchase!
+                    </div>
+                  )}
+                </div>
               </>
             ) : (
-
-              /* EMPTY CART */
               <div className="cart-empty">
-
-                <ShoppingBag
-                  size={42}
-                  strokeWidth={1.2}
-                />
+                <ShoppingBag size={42} strokeWidth={1.2} />
 
                 <h3>Your cart is empty</h3>
 
@@ -450,15 +670,11 @@ const savedAmount = cartItems.reduce(
                 >
                   EXPLORE PRODUCTS
                 </button>
-
               </div>
-
             )}
-
           </div>
         </div>
       )}
-
     </>
   );
 }
