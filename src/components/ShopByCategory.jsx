@@ -2,10 +2,10 @@
 import { Link } from "react-router-dom";
 import "./ShopByCategory.css";
 
-import slingBag from "../assets/10082.jpg";
-import toteBag from "../assets/10083.jpg";
-import clutchBag from "../assets/10084.jpg";
-import satchelBag from "../assets/10085.jpg";
+import slingBag from "../assets/sling.jpg";
+import toteBag from "../assets/tote.jpg";
+import clutchBag from "../assets/wallet.jpg";
+import satchelBag from "../assets/sachellbag.jpg";
 
 const categories = [
   {
