@@ -438,7 +438,12 @@ useEffect(() => {
               >
                 NEW ARRIVALS
               </Link>
-
+               <Link
+  to="/best-sellers"
+  onClick={closeMobileMenu}
+>
+  BEST SELLERS
+</Link>
               <Link
                 to="/handbags"
                 onClick={closeMobileMenu}
