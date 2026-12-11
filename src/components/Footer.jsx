@@ -35,8 +35,8 @@ function Footer() {
             <div className="email-box">
               <input
                 type="email"
-                placeholder="Enter your email"
-                aria-label="Enter your email"
+                placeholder="pratikshast26@gmail.com"
+                aria-label="pratikshast26@gmail.com"
               />
               <Mail />
             </div>

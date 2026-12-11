@@ -6,6 +6,7 @@ import { useCart } from "../context/CartContext";
 import "./ProductDetails.css";
 import BestSellers from "../components/BestSellers";
 import FeaturedOn from "../components/FeaturedOn";
+import { Heart, Share2 } from "lucide-react";
 const RECENT_STORAGE_KEY = "lavieRecentlyViewed";
 
 const ProductDetails = () => {
@@ -236,13 +237,63 @@ const ProductDetails = () => {
             </div>
           )}
 
-          {/* MAIN IMAGE */}
-          <div className="product-details-image">
-            <img
-              src={selectedImage || product.image}
-              alt={product.name}
-            />
-          </div>
+         {/* MAIN IMAGE */}
+<div className="product-details-image">
+
+  <div className="product-image-actions">
+
+    {/* WISHLIST */}
+    <button
+      type="button"
+      onClick={() => toggleWishlist(product)}
+      className={`image-action-btn ${
+        isWishlisted(product._id) ? "active" : ""
+      }`}
+      aria-label="Add to wishlist"
+    >
+      <Heart
+        size={21}
+        fill={isWishlisted(product._id) ? "currentColor" : "none"}
+      />
+    </button>
+
+    {/* SHARE */}
+    <button
+      type="button"
+      className="image-action-btn"
+      aria-label="Share product"
+      onClick={async () => {
+        const shareData = {
+          title: product.name,
+          text: `Check out ${product.name} on LAVIE!`,
+          url: window.location.href,
+        };
+
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else {
+            await navigator.clipboard.writeText(window.location.href);
+            setMessage("Product link copied successfully!");
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            setMessage("Unable to share product.");
+          }
+        }
+      }}
+    >
+      <Share2 size={20} />
+    </button>
+
+  </div>
+
+  <img
+    src={selectedImage || product.image}
+    alt={product.name}
+  />
+
+</div>
 
         </div>
 
