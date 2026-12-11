@@ -19,6 +19,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import API from "../services/api";
 import lavielogo from "../assets/lavielogo.png";
+import Login from "../pages/Login";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ function Navbar() {
 
   const [customer, setCustomer] = useState(null);
 
+  const [loginOpen, setLoginOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -61,6 +63,42 @@ function Navbar() {
       window.removeEventListener("customerAuthChanged", updateCustomer);
     };
   }, []);
+ 
+useEffect(() => {
+  // Check whether customer is already logged in
+  if (localStorage.getItem("customerToken")) {
+    return;
+  }
+
+  // Open popup after 5 seconds only if not logged in
+  const timer = setTimeout(() => {
+    if (!localStorage.getItem("customerToken")) {
+      setLoginOpen(true);
+    }
+  }, 5000);
+
+  // Close popup if customer logs in
+  const handleAuthChange = () => {
+    if (localStorage.getItem("customerToken")) {
+      setLoginOpen(false);
+      clearTimeout(timer);
+    }
+  };
+
+  window.addEventListener(
+    "customerAuthChanged",
+    handleAuthChange
+  );
+
+  return () => {
+    clearTimeout(timer);
+    window.removeEventListener(
+      "customerAuthChanged",
+      handleAuthChange
+    );
+  };
+}, []);
+
 
   // LOGOUT
   const handleLogout = () => {
@@ -69,6 +107,8 @@ function Navbar() {
 
     setCustomer(null);
     setMobileMenuOpen(false);
+
+    window.dispatchEvent(new Event("customerAuthChanged"));
 
     navigate("/");
   };
@@ -207,9 +247,13 @@ function Navbar() {
                 </button>
               </>
             ) : (
-              <Link to="/login" aria-label="Account">
+              <button
+                type="button"
+                aria-label="Account"
+                onClick={() => setLoginOpen(true)}
+              >
                 <UserRound />
-              </Link>
+              </button>
             )}
 
             {/* WISHLIST */}
@@ -245,6 +289,33 @@ function Navbar() {
           </div>
         </div>
       </header>
+
+      {/* LOGIN POPUP */}
+      {loginOpen && (
+        <div
+          className="login-popup-overlay"
+          onClick={() => setLoginOpen(false)}
+        >
+          <div
+            className="login-popup"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="login-popup-close"
+              onClick={() => setLoginOpen(false)}
+              aria-label="Close login"
+            >
+              <X size={22} />
+            </button>
+
+            <Login
+              isModal={true}
+              onClose={() => setLoginOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* SEARCH OVERLAY */}
       {searchOpen && (
@@ -407,13 +478,16 @@ function Navbar() {
                   </button>
                 </>
               ) : (
-                <Link
-                  to="/login"
-                  onClick={closeMobileMenu}
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMobileMenu();
+                    setLoginOpen(true);
+                  }}
                 >
                   <UserRound size={18} />
                   LOGIN / REGISTER
-                </Link>
+                </button>
               )}
             </div>
           </aside>

@@ -10,10 +10,8 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ResetPassword from "./pages/ResetPassword";
 import Account from "./pages/Account";
-import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
-import Wishlist from "./pages/Wishlist";
 import Layout from "./components/Layout";
 import CategoryPage from "./pages/CategoryPage";
 import { CartProvider } from "./context/CartContext";
@@ -38,8 +36,6 @@ function App() {
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/best-sellers" element={<AllBestSellers />} />
             <Route path="/new-arrivals" element={<NewArrivalsPage />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/account" element={<Account />} />
           </Route>

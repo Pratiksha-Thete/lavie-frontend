@@ -1160,3 +1160,143 @@
     font-size: 12px;
   }
 }
+
+/* ================= LOGIN POPUP ================= */
+
+.login-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-popup {
+  position: relative;
+  width: 900px;
+  max-width: 100%;
+  max-height: 90vh;
+  background: #fff;
+  overflow-y: auto;
+  border-radius: 4px;
+  animation: loginPopupAnimation 0.3s ease;
+}
+
+@keyframes loginPopupAnimation {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* LOGIN CONTENT */
+
+.login-popup-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 530px;
+  background: #fff;
+}
+
+/* LEFT IMAGE */
+
+.login-popup-content .login-banner {
+  width: 100%;
+  min-height: 530px;
+  overflow: hidden;
+  background: #f3f0e8;
+}
+
+.login-popup-content .login-banner img {
+  width: 100%;
+  height: 100%;
+  min-height: 530px;
+  display: block;
+  object-fit: cover;
+}
+
+/* RIGHT LOGIN FORM */
+
+.login-popup-content .auth-card {
+  width: 100%;
+  min-height: 530px;
+  padding: 55px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* CLOSE BUTTON */
+
+.login-popup-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: none;
+  color: #0b1a2e;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.login-popup-close:hover {
+  color: #b77b46;
+}
+
+@media (max-width: 650px) {
+  .login-popup-overlay {
+    padding: 12px;
+  }
+
+  .login-popup {
+    width: 100%;
+    max-height: 90vh;
+  }
+
+  .login-popup-content {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  /* IMAGE ABOVE LOGIN FORM */
+
+  .login-popup-content .login-banner {
+    display: block;
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
+  }
+
+  .login-popup-content .login-banner img {
+    width: 100%;
+    height: 180px;
+    min-height: 180px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* LOGIN FORM BELOW IMAGE */
+
+  .login-popup-content .auth-card {
+    min-height: 420px;
+    padding: 45px 25px 30px;
+  }
+}

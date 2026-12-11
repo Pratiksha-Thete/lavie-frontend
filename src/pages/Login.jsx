@@ -1,10 +1,12 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { X } from "lucide-react";
 import API from "../services/api";
+import banner from "../assets/loginimg.png";
 import "./Auth.css";
-
-function Login() {
+import lavielogo from "../assets/lavielogo.png";
+function Login({ onClose }) {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -16,6 +18,8 @@ function Login() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
   const [forgotMode, setForgotMode] = useState(false);
+
+  const isPopup = typeof onClose === "function";
 
   const handleChange = (e) => {
     setFormData({
@@ -49,10 +53,15 @@ function Login() {
         JSON.stringify(response.data.user)
       );
 
-      // Notify Navbar about successful login
-      window.dispatchEvent(new Event("customerAuthChanged"));
+      window.dispatchEvent(
+        new Event("customerAuthChanged")
+      );
 
-      navigate("/");
+      if (isPopup) {
+        onClose();
+      } else {
+        navigate("/");
+      }
 
     } catch (error) {
       setError(
@@ -102,12 +111,37 @@ function Login() {
   };
 
   return (
-    <div className="auth-container">
+    <div className={isPopup ? "login-popup-content" : "auth-container"}>
+
+      {isPopup && (
+        <button
+          type="button"
+          className="login-popup-close"
+          onClick={onClose}
+          aria-label="Close login"
+        >
+          <X size={22} />
+        </button>
+      )}
+
+      {/* LEFT IMAGE */}
+      <div className="login-banner">
+        <img
+          src={banner}
+          alt="Lavie collection"
+        />
+      </div>
+
+      {/* RIGHT LOGIN FORM */}
       <div className="auth-card">
 
-        <Link to="/" className="auth-logo">
-          LAVIE
-        </Link>
+        <Link
+  to="/"
+  className="auth-logo"
+  onClick={isPopup ? onClose : undefined}
+>
+  <img src={lavielogo} alt="Lavie Logo" />
+</Link>
 
         {forgotMode ? (
           <>
@@ -147,7 +181,10 @@ function Login() {
               Remember your password?{" "}
               <span
                 onClick={showLogin}
-                style={{ cursor: "pointer", color: "#b77b46" }}
+                style={{
+                  cursor: "pointer",
+                  color: "#b77b46"
+                }}
               >
                 Back to Login
               </span>
@@ -181,7 +218,12 @@ function Login() {
                 required
               />
 
-              <div style={{ textAlign: "right", marginBottom: "15px" }}>
+              <div
+                style={{
+                  textAlign: "right",
+                  marginBottom: "15px"
+                }}
+              >
                 <span
                   onClick={() => {
                     setForgotMode(true);
@@ -210,7 +252,12 @@ function Login() {
 
             <p className="auth-switch">
               Don't have an account?{" "}
-              <Link to="/register">Create Account</Link>
+              <Link
+                to="/register"
+                onClick={isPopup ? onClose : undefined}
+              >
+                Create Account
+              </Link>
             </p>
           </>
         )}

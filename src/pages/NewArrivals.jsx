@@ -10,27 +10,36 @@ import "./NewArrivals.css";
 function NewArrivalsPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [readMore, setReadMore] = useState(false);
 
   const { toggleWishlist, isWishlisted } = useCart();
+
+  const description =
+    "Discover our new launches collection featuring the latest arrivals in handbags, totes and versatile carryalls. Crafted with premium textures, practical compartments and modern silhouettes, each fresh design brings effortless style to your everyday look. Explore the newest drops and find your perfect bag for work, casual outings and special occasions.";
+
+  const shortDescription =
+    description.length > 220
+      ? `${description.slice(0, 220)}...`
+      : description;
 
   useEffect(() => {
     const fetchNewArrivals = async () => {
       try {
         const response = await API.get("/products");
 
-const allProducts = Array.isArray(response.data)
-  ? response.data
-  : response.data.products || [];
+        const allProducts = Array.isArray(response.data)
+          ? response.data
+          : response.data.products || [];
 
-const newArrivalProducts = allProducts.filter(
-  (product) => product.isNewArrival === true
-);
+        const newArrivalProducts = allProducts.filter(
+          (product) => product.isNewArrival === true
+        );
 
-const sortedProducts = newArrivalProducts.sort(
-  (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-);
+        const sortedProducts = newArrivalProducts.sort(
+          (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+        );
 
-setProducts(sortedProducts);
+        setProducts(sortedProducts);
       } catch (error) {
         console.error("Error fetching new arrivals:", error);
       } finally {
@@ -46,39 +55,42 @@ setProducts(sortedProducts);
 
       {/* NEW ARRIVALS HERO BANNER */}
       <div className="new-arrivals-hero">
+        <img
+          src={herobanner}
+          alt="Lavie New Arrivals Collection"
+          className="new-arrivals-hero-image"
+        />
+      </div>
 
-        <div className="new-arrivals-hero-content">
-          <p className="new-arrivals-hero-label">
-            JUST DROPPED
-          </p>
+      {/* BREADCRUMB */}
+      <div className="new-arrivals-breadcrumb">
+        <Link to="/">Home</Link>
+        <span>/</span>
+        <span>New Arrivals</span>
+      </div>
 
-          <h1>New Arrivals</h1>
+      {/* DESCRIPTION */}
+      <div className="new-arrivals-description-section">
+        <h1>New Arrivals</h1>
 
-          <p className="new-arrivals-hero-description">
-            Discover our new launches collection to discover
-            the latest arrivals in handbags, totes, and versatile
-            carryalls. Crafted with premium textures, multi-pocket
-            organization, and modern silhouettes, each fresh design
-            brings effortless polish to busy workdays and casual
-            outings alike. Stay ahead of seasonal trends with our
-            newest drops. Shop the latest new launches online today.
-          </p>
-        </div>
+        <p>
+          {readMore ? description : shortDescription}
+        </p>
 
-        <div className="new-arrivals-hero-image">
-          <img
-            src={herobanner}
-            alt="Lavie New Arrivals Collection"
-          />
-        </div>
-
+        {description.length > 220 && (
+          <button
+            className="new-arrivals-read-more"
+            onClick={() => setReadMore(!readMore)}
+          >
+            {readMore ? "Read Less" : "Read More"}
+          </button>
+        )}
       </div>
 
       {/* PRODUCTS */}
       <div className="new-arrivals-products">
 
         <div className="new-arrivals-page-heading">
-          <p>JUST DROPPED</p>
           <h2>Explore New Arrivals</h2>
           <span>Discover the latest styles from Lavie.</span>
         </div>
@@ -154,7 +166,6 @@ setProducts(sortedProducts);
             })}
           </div>
         )}
-
       </div>
     </section>
   );

@@ -10,9 +10,17 @@ import "./AllBestSellers.css";
 function AllBestSellers() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showFullDescription, setShowFullDescription] = useState(true);
+  const [readMore, setReadMore] = useState(false);
 
   const { toggleWishlist, isWishlisted } = useCart();
+
+  const description =
+    "Explore Lavie's bestselling bags for women, loved for their stylish designs, useful storage and easy-to-carry styles. From spacious totes and handbags to versatile sling bags, laptop bags and satchels, find popular options made for everyday use, work, travel and special occasions.";
+
+  const shortDescription =
+    description.length > 220
+      ? `${description.slice(0, 220)}...`
+      : description;
 
   useEffect(() => {
     const fetchBestSellers = async () => {
@@ -39,39 +47,38 @@ function AllBestSellers() {
   return (
     <section className="all-best-sellers">
 
-      {/* HERO SECTION */}
+      {/* BEST SELLERS HERO BANNER */}
       <div className="best-sellers-hero">
+        <img
+          src={bestsellers}
+          alt="Lavie Bestselling Bags for Women"
+          className="best-sellers-hero-image"
+        />
+      </div>
 
-        <div className="best-sellers-hero-content">
+      {/* BREADCRUMB */}
+      <div className="best-sellers-breadcrumb">
+        <Link to="/">Home</Link>
+        <span>/</span>
+        <span>Bestseller Bags for Women</span>
+      </div>
 
-          <div className="best-sellers-breadcrumb">
-            <Link to="/">Home</Link>
-            <span>/</span>
-            <span>Bestseller Bags for Women</span>
-          </div>
+      {/* DESCRIPTION */}
+      <div className="best-sellers-description-section">
+        <h1>Bestseller Bags for Women</h1>
 
-          <h1>Bestseller Bags for Women</h1>
+        <p>
+          {readMore ? description : shortDescription}
+        </p>
 
-          <p>
-            Explore Lavie’s bestselling bags for women, loved for
-            their stylish designs, useful storage and easy-to-carry
-            styles. From spacious totes and handbags to versatile
-            sling bags, laptop bags and satchels, find popular
-            options made for everyday use, work, travel and
-            special occasions.
-          </p>
-
-          
-
-        </div>
-
-        <div className="best-sellers-hero-image">
-          <img
-            src={bestsellers}
-            alt="Lavie bestselling bags for women"
-          />
-        </div>
-
+        {description.length > 220 && (
+          <button
+            className="best-sellers-read-more"
+            onClick={() => setReadMore(!readMore)}
+          >
+            {readMore ? "Read Less" : "Read More"}
+          </button>
+        )}
       </div>
 
       {/* PRODUCTS SECTION */}
