@@ -142,6 +142,7 @@
   touch-action: pan-y;
 }
 
+
 /* TABLET AND MOBILE */
 @media (max-width: 768px) {
   .picture-swap-section {
@@ -162,13 +163,27 @@
     font-size: 20px;
   }
 
+  /* PRODUCT INFORMATION */
   .comparison-product-info {
     bottom: 12px;
-    gap: 8px;
+    gap: 7px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 4px;
+  }
+
+  .comparison-beige .comparison-product-info {
+    left: 10px;
+    align-items: flex-start;
+  }
+
+  .comparison-maroon .comparison-product-info {
+    right: 10px;
+    align-items: flex-end;
   }
 
   .comparison-product-info span {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .comparison-product-info a {
