@@ -67,9 +67,12 @@
   border-radius: 10px;
 }
 
+
 @media (max-width: 768px) {
   .hero-banner img {
     height: 300px;
+    object-fit: cover;
+    object-position: right center;
   }
 
   .slider-arrow {
@@ -84,5 +87,9 @@
 
   .slider-arrow.next {
     right: 10px;
+  }
+
+  .slider-dots {
+    bottom: 12px;
   }
 }
