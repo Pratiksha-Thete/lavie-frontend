@@ -27,7 +27,11 @@ const ProductDetails = () => {
     features: false,
   });
 
-  const { addToCart } = useCart();
+  const {
+  addToCart,
+  toggleWishlist,
+  isWishlisted
+} = useCart();
 
   // Open and close accordion sections
   const toggleSection = (section) => {
