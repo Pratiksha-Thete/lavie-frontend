@@ -35,8 +35,8 @@ function Footer() {
             <div className="email-box">
               <input
                 type="email"
-                placeholder="pratikshast26@gmail.com"
-                aria-label="pratikshast26@gmail.com"
+                placeholder="Enter your email"
+                aria-label="Enter your email"
               />
               <Mail />
             </div>
@@ -71,8 +71,8 @@ function Footer() {
         <div className="footer-column">
           <h3>CUSTOMER SERVICE</h3>
 
-          <a href="#">My Account</a>
-          <a href="#">My Orders</a>
+          <Link to="/account">My Account</Link>
+          <Link to="/account">My Orders</Link>
           <a href="#">Track My Order</a>
           <a href="#">Corporate/Bulk Orders</a>
           <a href="#">Returns & Exchanges</a>
