@@ -6,6 +6,7 @@ import VideoProducts from "../components/VideoProducts";
 import PictureSwap from "../components/PictureSwap";
 import Spotlight from "../components/Spotlight";
 import FeaturedOn from "../components/FeaturedOn";
+import WhyChooseLavie from "../components/WhyChooseLavie";
 function Home() {
   return (
     <>
@@ -15,6 +16,7 @@ function Home() {
       <VideoProducts />
       <PictureSwap />
       <Spotlight />
+      <WhyChooseLavie />
       <FeaturedOn />
     </>
   );
